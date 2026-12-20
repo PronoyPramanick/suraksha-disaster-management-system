@@ -20,6 +20,7 @@
             </a>
             <div class="d-flex align-items-center gap-2">
                 <a class="btn btn-outline-success btn-sm" href="{{ route('map.index') }}">Incident Map</a>
+                <a class="btn btn-outline-success btn-sm" href="{{ route('shelters.index') }}">Shelter Locator</a>
                 <a class="btn btn-outline-success btn-sm" href="{{ route('affected-areas.index') }}">Affected Areas</a>
                 @auth
                     <a class="btn btn-success btn-sm" href="{{ route('alerts.index') }}">Alerts dashboard</a>

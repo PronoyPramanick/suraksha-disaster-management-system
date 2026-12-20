@@ -10,12 +10,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MissingPersonReportController;
 use App\Http\Controllers\VolunteerApplicationController;
+use App\Http\Controllers\ShelterController;
 
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
 Route::view('/map', 'map.index')->name('map.index');
+Route::get('/shelters', [ShelterController::class, 'index'])->name('shelters.index');
 Route::get('/affected-areas', [DisasterAlertController::class, 'affectedAreas'])->name('affected-areas.index');
 
 Route::get('/dashboard', function (Request $request) {
@@ -48,6 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/rescue-requests', [RescueRequestController::class, 'store'])->name('rescue-requests.store');
     Route::patch('/rescue-requests/{rescueRequest}/status', [RescueRequestController::class, 'updateStatus'])->name('rescue-requests.status');
     Route::get('/alerts', [DisasterAlertController::class, 'index'])->name('alerts.index');
+    Route::patch('/shelters/{shelter}', [ShelterController::class, 'update'])->middleware('admin')->name('shelters.update');
 
     Route::resource('alerts', DisasterAlertController::class)->except(['index', 'show']);
 
