@@ -13,7 +13,36 @@ class ShelterController extends Controller
 
     public function index(Request $request): View
     {
-        return view('shelters.index', ['shelters' => Shelter::query()->orderBy('district')->orderBy('name')->get(), 'admin' => $request->user()?->role === 'admin']);
+        $query = Shelter::query()
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $term = trim($request->string('search')->toString());
+                $query->where(function ($query) use ($term) {
+                    $query->where('district', 'like', "%{$term}%")
+                        ->orWhere('area', 'like', "%{$term}%")
+                        ->orWhere('name', 'like', "%{$term}%");
+                });
+            })
+            ->orderBy('district')->orderBy('name');
+
+        return view('shelters.index', [
+            'shelters' => $query->get(),
+            'admin' => $request->user()?->role === 'admin',
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        abort_unless($request->user()->role === 'admin', 403);
+        $data = $request->validate(array_merge([
+            'name' => ['required', 'string', 'max:255'], 'type' => ['required', 'string', 'max:100'],
+            'district' => ['required', 'string', 'max:100'], 'area' => ['required', 'string', 'max:150'],
+            'address' => ['required', 'string', 'max:500'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'], 'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+        ], array_fill_keys(self::FACILITIES, ['sometimes', 'boolean'])));
+        foreach (self::FACILITIES as $facility) $data[$facility] = $request->boolean($facility);
+        Shelter::create($data);
+
+        return redirect()->route('shelters.index')->with('status', 'Shelter added.');
     }
 
     public function update(Request $request, Shelter $shelter): RedirectResponse

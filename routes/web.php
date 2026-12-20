@@ -19,6 +19,8 @@ Route::get('/', function () {
 Route::view('/map', 'map.index')->name('map.index');
 Route::get('/shelters', [ShelterController::class, 'index'])->name('shelters.index');
 Route::get('/affected-areas', [DisasterAlertController::class, 'affectedAreas'])->name('affected-areas.index');
+Route::get('/volunteer-application', [VolunteerApplicationController::class, 'publicCreate'])->name('volunteers.public.create');
+Route::post('/volunteer-application', [VolunteerApplicationController::class, 'publicStore'])->middleware('throttle:5,1')->name('volunteers.public.store');
 
 Route::get('/dashboard', function (Request $request) {
     $user = $request->user();
@@ -44,6 +46,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/volunteers/apply', [VolunteerApplicationController::class,'create'])->name('volunteers.create');
     Route::post('/volunteers', [VolunteerApplicationController::class,'store'])->name('volunteers.store');
     Route::patch('/volunteers/{application}/review', [VolunteerApplicationController::class,'review'])->middleware('admin')->name('volunteers.review');
+    Route::post('/volunteers/{application}/send-id', [VolunteerApplicationController::class, 'sendVolunteerId'])->middleware('admin')->name('volunteers.send-id');
     Route::get('/admin', [AdminPanelController::class, 'index'])->middleware('admin')->name('admin.panel');
     Route::get('/rescue-requests', [RescueRequestController::class, 'index'])->name('rescue-requests.index');
     Route::get('/rescue-requests/create', [RescueRequestController::class, 'create'])->name('rescue-requests.create');
@@ -51,6 +54,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/rescue-requests/{rescueRequest}/status', [RescueRequestController::class, 'updateStatus'])->name('rescue-requests.status');
     Route::get('/alerts', [DisasterAlertController::class, 'index'])->name('alerts.index');
     Route::patch('/shelters/{shelter}', [ShelterController::class, 'update'])->middleware('admin')->name('shelters.update');
+    Route::post('/shelters', [ShelterController::class, 'store'])->middleware('admin')->name('shelters.store');
 
     Route::resource('alerts', DisasterAlertController::class)->except(['index', 'show']);
 

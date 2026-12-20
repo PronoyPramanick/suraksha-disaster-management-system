@@ -13,6 +13,7 @@
             <div class="navbar-nav me-auto mb-2 mb-lg-0">
                 <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">Dashboard</x-nav-link>
                 <x-nav-link :href="route('affected-areas.index')" :active="request()->routeIs('affected-areas.*')">Affected Areas</x-nav-link>
+                <x-nav-link :href="route('shelters.index')" :active="request()->routeIs('shelters.*')">Shelters</x-nav-link>
                 @if (auth()->user()->role === 'admin')
                     <x-nav-link :href="route('admin.panel')" :active="request()->routeIs('admin.panel')">Admin Panel</x-nav-link>
                 @endif
