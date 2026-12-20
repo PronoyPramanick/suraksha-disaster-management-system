@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'gmail' => [
+        'client_id' => env('GMAIL_CLIENT_ID'),
+        'client_secret' => env('GMAIL_CLIENT_SECRET'),
+        'refresh_token' => env('GMAIL_REFRESH_TOKEN'),
+        'token_uri' => 'https://oauth2.googleapis.com/token',
+        'send_uri' => 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send',
+    ],
+
 ];
