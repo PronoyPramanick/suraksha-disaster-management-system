@@ -24,15 +24,16 @@
                         'Rejected' => 'text-bg-danger',
                         default => 'text-bg-warning',
                     };
+                    $assignedVolunteerId = $application->volunteer_id ?: $application->user?->volunteer_id;
                 @endphp
 
                 <article class="card border-0 shadow-sm">
                     <div class="card-body p-4">
                         <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
                             <div>
-                                <h2 class="h5 mb-1">{{ $admin ? ($application->name ?: $application->user->name) : 'Your application' }}</h2>
+                                <h2 class="h5 mb-1">{{ $admin ? ($application->name ?: $application->user?->name ?: 'Volunteer applicant') : 'Your application' }}</h2>
                                 @if($admin)
-                                    <a class="small text-secondary" href="mailto:{{ $application->email ?: $application->user->email }}">{{ $application->email ?: $application->user->email }}</a>
+                                    <a class="small text-secondary" href="mailto:{{ $application->email ?: $application->user?->email }}">{{ $application->email ?: $application->user?->email }}</a>
                                 @else
                                     <span class="small text-secondary">Submitted {{ $application->created_at->format('M j, Y') }}</span>
                                 @endif
@@ -40,12 +41,18 @@
                             <span class="badge rounded-pill {{ $statusClass }}">{{ $application->status }}</span>
                         </div>
 
-                        @if($application->status === 'Approved' && $application->user->volunteer_id)
+                        @if($application->status === 'Approved' && $assignedVolunteerId)
                             <div class="volunteer-id-notice mb-4">
                                 <span class="small fw-semibold text-uppercase">Assigned Volunteer ID</span>
-                                <strong>{{ $application->user->volunteer_id }}</strong>
-                                @unless($admin)<span>Use this ID and your password on the sign-in page.</span>@endunless
+                                <strong>{{ $assignedVolunteerId }}</strong>
+                                @unless($admin)<span>Use this ID to create your Volunteer account.</span>@endunless
                             </div>
+                            @if($admin)
+                                <form method="POST" action="{{ route('volunteers.send-id', $application) }}" class="mb-4">
+                                    @csrf
+                                    <button class="btn btn-sm btn-outline-success" type="submit">Resend Volunteer ID email</button>
+                                </form>
+                            @endif
                         @endif
 
                         <dl class="row mb-0 volunteer-application-details">
@@ -62,7 +69,7 @@
                                 <form method="POST" action="{{ route('volunteers.review', $application) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button class="btn btn-success" name="status" value="Approved" type="submit">Approve and grant volunteer access</button>
+                                    <button class="btn btn-success" name="status" value="Approved" type="submit">Approve and send Volunteer ID</button>
                                 </form>
                                 <form method="POST" action="{{ route('volunteers.review', $application) }}">
                                     @csrf

@@ -13,6 +13,9 @@
             <div class="navbar-nav me-auto mb-2 mb-lg-0">
                 <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">Dashboard</x-nav-link>
                 <x-nav-link :href="route('affected-areas.index')" :active="request()->routeIs('affected-areas.*')">Affected Areas</x-nav-link>
+                <x-nav-link :href="route('shelters.index')" :active="request()->routeIs('shelters.*')">Shelters</x-nav-link>
+                <x-nav-link :href="route('emergency-helplines.index')" :active="request()->routeIs('emergency-helplines.*')">Emergency Helplines</x-nav-link>
+                <x-nav-link :href="route('safety-guidelines.index')" :active="request()->routeIs('safety-guidelines.*')">Safety Guide</x-nav-link>
                 @if (auth()->user()->role === 'admin')
                     <x-nav-link :href="route('admin.panel')" :active="request()->routeIs('admin.panel')">Admin Panel</x-nav-link>
                 @endif
@@ -21,8 +24,14 @@
                 </x-nav-link>
                 <x-nav-link :href="route('missing-persons.index')" :active="request()->routeIs('missing-persons.*')">Missing Persons</x-nav-link>
                 <x-nav-link :href="route(in_array(auth()->user()->role, ['admin', 'volunteer'], true) ? 'volunteers.index' : 'volunteers.create')" :active="request()->routeIs('volunteers.*')">Volunteers</x-nav-link>
+                @if (in_array(auth()->user()->role, ['admin', 'volunteer'], true))
+                    <x-nav-link :href="route('volunteer-tasks.index')" :active="request()->routeIs('volunteer-tasks.*')">{{ auth()->user()->role === 'admin' ? 'Volunteer Tasks' : 'My Tasks' }}</x-nav-link>
+                @endif
                 <x-nav-link :href="route('rescue-requests.index')" :active="request()->routeIs('rescue-requests.*')">
                     {{ auth()->user()->role === 'admin' ? __('Rescue Requests') : (auth()->user()->role === 'volunteer' ? __('Citizen Requests') : __('My Rescue Requests')) }}
+                </x-nav-link>
+                <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.*')">
+                    {{ auth()->user()->role === 'admin' || auth()->user()->role === 'volunteer' ? __('Donation Review') : __('My Donations') }}
                 </x-nav-link>
             </div>
 

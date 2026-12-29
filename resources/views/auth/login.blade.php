@@ -72,7 +72,10 @@
 
                 @if (Route::has('register') && !$isAdminLogin)
                     <div class="form-divider"><span></span>OR<span></span></div>
-                    <a class="create-account" href="{{ route('register') }}"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0H3Z"/></svg>Create a New Account</a>
+                    <a class="create-account" href="{{ route('register', ['type' => $isVolunteerLogin ? 'volunteer' : 'citizen']) }}"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0H3Z"/></svg>Create a {{ $isVolunteerLogin ? 'Volunteer' : 'Citizen' }} Account</a>
+                @endif
+                @if($isVolunteerLogin)
+                    <p class="text-center small mt-3">Not applied yet? <a href="{{ route('volunteers.public.create') }}">Apply to become a volunteer</a></p>
                 @endif
 
                 <div class="role-grid" aria-label="Choose sign-in type">

@@ -65,4 +65,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(RescueRequestActivity::class);
     }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class);
+    }
 }
