@@ -16,6 +16,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(SafetyGuidelineSeeder::class);
+        $this->call(EmergencyHelplineSeeder::class);
+
         // User::factory(10)->create();
 
         User::updateOrCreate(
