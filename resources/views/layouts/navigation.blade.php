@@ -30,6 +30,9 @@
                 <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.*')">
                     {{ auth()->user()->role === 'admin' || auth()->user()->role === 'volunteer' ? __('Donation Review') : __('My Donations') }}
                 </x-nav-link>
+                <x-nav-link :href="route('damage-reports.index')" :active="request()->routeIs('damage-reports.*')">
+                    {{ in_array(auth()->user()->role, ['admin', 'volunteer'], true) ? __('Damage Reports') : __('My Damage Reports') }}
+                </x-nav-link>
             </div>
 
             <div class="dropdown">

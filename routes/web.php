@@ -15,6 +15,7 @@ use App\Http\Controllers\EmergencyHelplineController;
 use App\Http\Controllers\SafetyGuidelineController;
 use App\Http\Controllers\SafetyGuidelineChatController;
 use App\Http\Controllers\DonationController;
+use App\Http\Controllers\DamageReportController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -63,6 +64,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/donations/create', [DonationController::class, 'create'])->name('donations.create');
     Route::post('/donations', [DonationController::class, 'store'])->name('donations.store');
     Route::patch('/donations/{donation}/review', [DonationController::class, 'review'])->name('donations.review');
+    Route::get('/damage-reports', [DamageReportController::class, 'index'])->name('damage-reports.index');
+    Route::get('/damage-reports/create', [DamageReportController::class, 'create'])->name('damage-reports.create');
+    Route::post('/damage-reports', [DamageReportController::class, 'store'])->name('damage-reports.store');
+    Route::patch('/damage-reports/{damageReport}/status', [DamageReportController::class, 'updateStatus'])->name('damage-reports.status');
+    Route::get('/damage-reports/{damageReport}/photo', [DamageReportController::class, 'photo'])->name('damage-reports.photo');
     Route::get('/alerts', [DisasterAlertController::class, 'index'])->name('alerts.index');
     Route::patch('/shelters/{shelter}', [ShelterController::class, 'update'])->middleware('admin')->name('shelters.update');
     Route::post('/shelters', [ShelterController::class, 'store'])->middleware('admin')->name('shelters.store');

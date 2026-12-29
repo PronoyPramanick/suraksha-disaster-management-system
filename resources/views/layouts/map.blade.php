@@ -27,6 +27,7 @@
                 @auth
                     @if (in_array(auth()->user()->role, ['citizen', 'admin', 'volunteer'], true))
                         <a class="btn btn-outline-success btn-sm" href="{{ route('donations.index') }}">Donations</a>
+                        <a class="btn btn-outline-success btn-sm" href="{{ route('damage-reports.index') }}">Damage Reports</a>
                     @endif
                     <a class="btn btn-success btn-sm" href="{{ route('alerts.index') }}">Alerts dashboard</a>
                 @else
