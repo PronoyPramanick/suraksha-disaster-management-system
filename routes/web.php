@@ -16,6 +16,7 @@ use App\Http\Controllers\SafetyGuidelineController;
 use App\Http\Controllers\SafetyGuidelineChatController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\DamageReportController;
+use App\Http\Controllers\OrganizationController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -29,6 +30,8 @@ Route::post('/safety-guidelines/chat', SafetyGuidelineChatController::class)->mi
 Route::get('/affected-areas', [DisasterAlertController::class, 'affectedAreas'])->name('affected-areas.index');
 Route::get('/volunteer-application', [VolunteerApplicationController::class, 'publicCreate'])->name('volunteers.public.create');
 Route::post('/volunteer-application', [VolunteerApplicationController::class, 'publicStore'])->middleware('throttle:5,1')->name('volunteers.public.store');
+Route::get('/organizations', [OrganizationController::class, 'index'])->name('organizations.index');
+Route::get('/organizations/{organization}', [OrganizationController::class, 'show'])->whereNumber('organization')->name('organizations.show');
 
 Route::get('/dashboard', function (Request $request) {
     $user = $request->user();
@@ -89,6 +92,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/volunteer-tasks', [\App\Http\Controllers\VolunteerTaskController::class, 'index'])->name('volunteer-tasks.index');
     Route::post('/volunteer-tasks', [\App\Http\Controllers\VolunteerTaskController::class, 'store'])->middleware('admin')->name('volunteer-tasks.store');
     Route::patch('/volunteer-tasks/{task}/status', [\App\Http\Controllers\VolunteerTaskController::class, 'updateStatus'])->name('volunteer-tasks.status');
+    Route::get('/organizations/create', [OrganizationController::class, 'create'])->name('organizations.create');
+    Route::post('/organizations', [OrganizationController::class, 'store'])->name('organizations.store');
+    Route::middleware('admin')->prefix('admin/organizations')->name('admin.organizations.')->group(function () {
+        Route::get('/', [OrganizationController::class, 'adminIndex'])->name('index');
+        Route::get('/{organization}/edit', [OrganizationController::class, 'edit'])->name('edit');
+        Route::put('/{organization}', [OrganizationController::class, 'update'])->name('update');
+        Route::delete('/{organization}', [OrganizationController::class, 'destroy'])->name('destroy');
+        Route::patch('/{organization}/review', [OrganizationController::class, 'review'])->name('review');
+    });
 });
 
 require __DIR__.'/auth.php';
