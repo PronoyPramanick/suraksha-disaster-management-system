@@ -75,4 +75,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(DamageReport::class);
     }
+
+    public function organizations(): HasMany
+    {
+        return $this->hasMany(Organization::class, 'submitted_by');
+    }
 }
