@@ -24,6 +24,9 @@
                 </x-nav-link>
                 <x-nav-link :href="route('missing-persons.index')" :active="request()->routeIs('missing-persons.*')">Missing Persons</x-nav-link>
                 <x-nav-link :href="route(in_array(auth()->user()->role, ['admin', 'volunteer'], true) ? 'volunteers.index' : 'volunteers.create')" :active="request()->routeIs('volunteers.*')">Volunteers</x-nav-link>
+                @if (in_array(auth()->user()->role, ['admin', 'volunteer'], true))
+                    <x-nav-link :href="route('volunteer-tasks.index')" :active="request()->routeIs('volunteer-tasks.*')">{{ auth()->user()->role === 'admin' ? 'Volunteer Tasks' : 'My Tasks' }}</x-nav-link>
+                @endif
                 <x-nav-link :href="route('rescue-requests.index')" :active="request()->routeIs('rescue-requests.*')">
                     {{ auth()->user()->role === 'admin' ? __('Rescue Requests') : (auth()->user()->role === 'volunteer' ? __('Citizen Requests') : __('My Rescue Requests')) }}
                 </x-nav-link>
