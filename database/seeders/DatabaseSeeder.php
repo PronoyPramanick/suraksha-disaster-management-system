@@ -40,6 +40,33 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        $volunteer = User::updateOrCreate(
+            ['email' => 'vol@gmail.com'],
+            [
+                'name' => 'Volunteer Demo',
+                'role' => 'volunteer',
+                'volunteer_id' => '1234',
+                'email_verified_at' => now(),
+                'password' => '12345',
+            ]
+        );
+
+        VolunteerApplication::updateOrCreate(
+            ['user_id' => $volunteer->id],
+            [
+                'name' => 'Volunteer Demo',
+                'email' => 'vol@gmail.com',
+                'phone' => '0000000000',
+                'address' => 'Demo address — replace with verified information',
+                'blood_group' => 'Unknown',
+                'skills' => 'Demo volunteer account',
+                'availability' => 'Demo availability',
+                'experience' => 'Demo account',
+                'status' => 'Approved',
+                'reviewed_by' => User::where('email', 'admin@gmail.com')->value('id'),
+            ]
+        );
+
         User::firstOrCreate(
             ['email' => 'test@example.com'],
             [
