@@ -108,10 +108,11 @@ You do not need to install or start a separate database server for SQLite.
 
 Seeding creates shared demo logins for local development:
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@gmail.com` | `12345` |
-| Citizen | `citi@gmail.com` | `12345` |
+| Role | Email | Volunteer ID | Password |
+| --- | --- | --- | --- |
+| Admin | `admin@gmail.com` | — | `12345` |
+| Citizen | `citi@gmail.com` | — | `12345` |
+| Volunteer | `vol@gmail.com` | `1234` | `12345` |
 
 Friends who clone the repository should run `php artisan migrate --seed` to create these accounts in their own local database.
 

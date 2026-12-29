@@ -13,19 +13,28 @@ class ShelterController extends Controller
 
     public function index(Request $request): View
     {
-        return view('shelters.index', ['shelters' => Shelter::query()->orderBy('district')->orderBy('name')->get(), 'admin' => $request->user()?->role === 'admin']);
+        return view('shelters.index', [
+            'shelters' => Shelter::query()->orderBy('district')->orderBy('name')->get(),
+            'canUpdate' => in_array($request->user()?->role, ['admin', 'volunteer'], true),
+        ]);
     }
 
     public function update(Request $request, Shelter $shelter): RedirectResponse
     {
-        abort_unless($request->user()->role === 'admin', 403);
+        abort_unless(in_array($request->user()->role, ['admin', 'volunteer'], true), 403);
         $data = $request->validate(array_merge([
-            'name' => ['required', 'string', 'max:255'], 'type' => ['required', 'string', 'max:100'],
-            'district' => ['required', 'string', 'max:100'], 'area' => ['required', 'string', 'max:150'],
-            'address' => ['required', 'string', 'max:500'],
+            'name' => ['sometimes', 'required', 'string', 'max:255'], 'type' => ['sometimes', 'required', 'string', 'max:100'],
+            'district' => ['sometimes', 'required', 'string', 'max:100'], 'area' => ['sometimes', 'required', 'string', 'max:150'],
+            'address' => ['sometimes', 'required', 'string', 'max:500'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'], 'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'maximum_capacity' => ['required', 'integer', 'min:0', 'max:1000000'],
+            'occupied_spaces' => ['required', 'integer', 'min:0', 'lte:maximum_capacity'],
+            'opening_hours' => ['nullable', 'string', 'max:255'],
+            'contact_details' => ['nullable', 'string', 'max:255'],
+            'operational_status' => ['required', 'in:Open,Limited,Closed,Unknown,Demo only'],
         ], array_fill_keys(self::FACILITIES, ['sometimes', 'boolean'])));
         foreach (self::FACILITIES as $facility) $data[$facility] = $request->boolean($facility);
+        $data['occupancy_updated_at'] = now();
         $shelter->update($data);
         return back()->with('status', 'Shelter information updated.');
     }

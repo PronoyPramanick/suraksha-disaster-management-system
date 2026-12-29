@@ -50,7 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/rescue-requests', [RescueRequestController::class, 'store'])->name('rescue-requests.store');
     Route::patch('/rescue-requests/{rescueRequest}/status', [RescueRequestController::class, 'updateStatus'])->name('rescue-requests.status');
     Route::get('/alerts', [DisasterAlertController::class, 'index'])->name('alerts.index');
-    Route::patch('/shelters/{shelter}', [ShelterController::class, 'update'])->middleware('admin')->name('shelters.update');
+    Route::patch('/shelters/{shelter}', [ShelterController::class, 'update'])->name('shelters.update');
 
     Route::resource('alerts', DisasterAlertController::class)->except(['index', 'show']);
 
