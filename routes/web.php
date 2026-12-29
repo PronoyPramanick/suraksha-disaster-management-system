@@ -65,4 +65,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::middleware('auth')->group(function () {
+    Route::get('/volunteer-tasks', [\App\Http\Controllers\VolunteerTaskController::class, 'index'])->name('volunteer-tasks.index');
+    Route::post('/volunteer-tasks', [\App\Http\Controllers\VolunteerTaskController::class, 'store'])->middleware('admin')->name('volunteer-tasks.store');
+    Route::patch('/volunteer-tasks/{task}/status', [\App\Http\Controllers\VolunteerTaskController::class, 'updateStatus'])->name('volunteer-tasks.status');
+});
+
 require __DIR__.'/auth.php';
